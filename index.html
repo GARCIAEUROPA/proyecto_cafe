@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Pura Sabrosura</title>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #6784c6;
+  color: #e5e7eb;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  text-align: center;
+  padding: 40px 15px;
+  color: white;
+  border-bottom: 2px solid #3b82f6;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #1e293b;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+nav a {
+  text-decoration: none;
+  background: #3b82f6;
+  padding: 10px 16px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  background: #2563eb;
+  transform: scale(1.05);
+}
+
+/* SECCIONES */
+section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 15px;
+}
+
+h2 {
+  text-align: center;
+  color: #141618;
+  letter-spacing: 1px;
+}
+
+/* GRID */
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+/* CARD */
+article {
+  background: #1e293b;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  text-align: center;
+  transition: 0.2s;
+  border: 1px solid #334155;
+}
+
+article:hover {
+  transform: translateY(-5px);
+  border-color: #3b82f6;
+}
+
+img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+article h3 {
+  margin: 10px 0 5px;
+  color: #e5e7eb;
+}
+
+article p {
+  font-size: 13px;
+  margin: 5px 10px;
+  color: #94a3b8;
+}
+
+/* BOTÓN */
+button {
+  margin: 10px;
+  padding: 10px;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 90%;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #2563eb;
+  transform: scale(1.03);
+}
+
+/* CARRITO */
+#carrito {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #1e293b;
+  border-top: 2px solid #3b82f6;
+  padding: 12px;
+  box-shadow: 0 -3px 15px rgba(0,0,0,0.6);
+}
+
+#items {
+  max-height: 120px;
+  overflow: auto;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+#total {
+  font-weight: bold;
+  margin-top: 6px;
+  color: #ffffff;
+}
+
+/* WHATSAPP */
+#pedidoBtn {
+  width: 100%;
+  margin-top: 8px;
+  background: #25D366;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#pedidoBtn:hover {
+  filter: brightness(1.1);
+}
+
+/* BORRAR */
+.borrar {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header id="inicio">
+  <h1>PURA SABROSURA</h1>
+  <p>Comida tradicional colombiana 🍽️</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#carrito">Haz tu pedido</a>
+</nav>
+
+<!-- INICIO -->
+<section>
+  <h2>Bienvenido</h2>
+  <p style="text-align:center; max-width:700px; margin:auto;">
+    Disfruta comida colombiana deliciosa, hecha con sabor casero.
+    Agrega productos al carrito y pide directo por WhatsApp.
+  </p>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+
+<h2>Arepas</h2>
+
+<div class="contenedor">
+
+<article>
+<img src="img/arepas.webp">
+<h3>Arepa de Maíz Paq x 6 unidades</h3>
+<button class="add" data-nombre="Arepa de Maíz" data-precio="3.50">
+Agregar - €3.50
+</button>
+</article>
+
+<article>
+<img src="img/arepaqueso.webp">
+<h3>Arepa de Queso Paq x 5 unidades</h3>
+<button class="add" data-nombre="Arepa de Queso" data-precio="6.00">
+Agregar - €6.00
+</button>
+</article>
+
+<article>
+<img src="img/arepacarne.webp">
+<h3>Arepa con Carne Paq x 4 unidades</h3>
+<button class="add" data-nombre="Arepa con Carne" data-precio="7.00">
+Agregar - €7.00
+</button>
+</article>
+
+</div>
+
+<h2>Empanadas</h2>
+
+<div class="contenedor">
+
+<article>
+<img src="img/empanadapollo.webp">
+<h3>Empanada de Pollo Paq x 7 unidades</h3>
+<button class="add" data-nombre="Empanada de Pollo" data-precio="6.00">
+Agregar - €6.00
+</button>
+</article>
+
+<article>
+<img src="img/empanadaternera.webp">
+<h3>Empanada de Carne Paq x 7 unidades</h3>
+<button class="add" data-nombre="Empanada de Carne" data-precio="6.00">
+Agregar - €6.00
+</button>
+</article>
+
+</div>
+
+<h2>Tamales</h2>
+
+<div class="contenedor">
+
+<article>
+<img src="img/tamal.webp">
+<h3>Tamal Tradicional</h3>
+<button class="add" data-nombre="Tamal Tradicional" data-precio="8.00">
+Agregar - €8.00
+</button>
+</article>
+
+</div>
+
+</section>
+
+<!-- CARRITO -->
+<div id="carrito">
+  <div id="items">Carrito vacío</div>
+  <div id="total">Total: €0</div>
+
+  <button id="pedidoBtn" onclick="enviarWhatsApp()">
+    Enviar pedido por WhatsApp
+  </button>
+</div>
+
+<script>
+
+let carrito = [];
+
+// BOTONES AGREGAR
+document.querySelectorAll(".add").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    agregar(
+      btn.dataset.nombre,
+      Number(btn.dataset.precio)
+    );
+
+  });
+
+});
+
+// AGREGAR PRODUCTO
+function agregar(nombre, precio){
+
+  carrito.push({
+    nombre,
+    precio
+  });
+
+  mostrar();
+}
+
+// BORRAR PRODUCTO
+function borrar(index){
+
+  if(confirm("¿Eliminar este producto?")){
+
+    carrito.splice(index, 1);
+
+    mostrar();
+  }
+}
+
+// MOSTRAR CARRITO
+function mostrar(){
+
+  let items = document.getElementById("items");
+
+  let total = document.getElementById("total");
+
+  if(carrito.length === 0){
+
+    items.innerHTML = "Carrito vacío";
+
+    total.innerHTML = "Total: €0";
+
+    return;
+  }
+
+  let texto = "";
+
+  let suma = 0;
+
+  carrito.forEach((p, i) => {
+
+    texto += `
+      <div>
+        ${i + 1}. ${p.nombre} - €${p.precio.toFixed(2)}
+
+        <button class="borrar" onclick="borrar(${i})">
+          X
+        </button>
+      </div>
+    `;
+
+    suma += p.precio;
+
+  });
+
+  items.innerHTML = texto;
+
+  total.innerHTML = "Total: €" + suma.toFixed(2);
+}
+
+// ENVIAR WHATSAPP
+function enviarWhatsApp(){
+
+  if(carrito.length === 0){
+
+    alert("Tu carrito está vacío");
+
+    return;
+  }
+
+  let mensaje = "Hola, quiero hacer este pedido:%0A%0A";
+
+  carrito.forEach((p, i) => {
+
+    mensaje +=
+      (i + 1) + ". " +
+      p.nombre +
+      " - €" +
+      p.precio.toFixed(2) +
+      "%0A";
+
+  });
+
+  let total = carrito.reduce((acc, item) => {
+
+    return acc + item.precio;
+
+  }, 0);
+
+  mensaje += "%0ATotal: €" + total.toFixed(2);
+
+  // NÚMERO CORREGIDO
+  let telefono = "34641925339";
+
+  let url =
+    "https://wa.me/" +
+    telefono +
+    "?text=" +
+    mensaje;
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
+```
